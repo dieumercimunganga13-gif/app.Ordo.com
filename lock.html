@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/body.css">
+    <link rel="stylesheet" href="css/lock.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="icon" type="image/png" href="img/Ordo-logo.png">
+    <title>Verrouillage - app.Ordo.com</title>
+</head>
+
+<body class="lock-standalone">
+    <div id="lockScreen" class="lock-overlay lock-screen-pin" role="dialog" aria-modal="true"
+        aria-labelledby="lockTitle">
+        <div class="lock-panel">
+            <div class="lock-top">
+                <div class="lock-blobs" aria-hidden="true">
+                    <span class="lock-blob blob-1"></span>
+                    <span class="lock-blob blob-2"></span>
+                    <span class="lock-blob blob-3"></span>
+                    <span class="lock-blob blob-4"></span>
+                    <span class="lock-blob blob-5"></span>
+                    <span class="lock-blob blob-6"></span>
+                    <span class="lock-blob blob-7"></span>
+                    <span class="lock-blob blob-8"></span>
+                </div>
+
+                <h1 id="lockTitle" class="lock-title">Bonjour Dieumerci :)</h1>
+                <p id="lockSubtitle" class="lock-subtitle">Entrez le code pin</p>
+
+                <form id="lockForm" class="lock-form" autocomplete="off">
+                    <!-- 4 vrais inputs séparés (mode déverrouillage) -->
+                    <div id="pinBoxes" class="pin-boxes" role="group" aria-label="Code PIN à 4 chiffres">
+                        <input type="password" class="pin-digit" inputmode="numeric" pattern="[0-9]" maxlength="1"
+                            autocomplete="one-time-code" aria-label="Chiffre 1" required>
+                        <input type="password" class="pin-digit" inputmode="numeric" pattern="[0-9]" maxlength="1"
+                            autocomplete="off" aria-label="Chiffre 2" required>
+                        <input type="password" class="pin-digit" inputmode="numeric" pattern="[0-9]" maxlength="1"
+                            autocomplete="off" aria-label="Chiffre 3" required>
+                        <input type="password" class="pin-digit" inputmode="numeric" pattern="[0-9]" maxlength="1"
+                            autocomplete="off" aria-label="Chiffre 4" required>
+                    </div>
+
+                    <!-- Champs utilisés uniquement en mode création / réinitialisation -->
+                    <input type="password" id="lockPinInput" class="lock-input is-hidden" inputmode="numeric"
+                        pattern="[0-9]{4,8}" maxlength="8" placeholder="••••" aria-label="Nouveau code PIN">
+
+                    <input type="password" id="lockPinConfirm" class="lock-input is-hidden" inputmode="numeric"
+                        pattern="[0-9]{4,8}" maxlength="8" placeholder="Confirmer le PIN"
+                        aria-label="Confirmer le code PIN">
+
+                    <p id="lockError" class="lock-error" aria-live="polite"></p>
+                    <button type="submit" id="lockSubmitBtn" class="lock-btn">Déverrouiller</button>
+                </form>
+            </div>
+
+            <div class="lock-bottom">
+                <div class="lock-brand">
+                    <img src="img/Ordo-logo.png" alt="Logo Ordo">
+                </div>
+                <p class="lock-note">Cette application est à usage unique et personnel.</p>
+                <button type="button" id="lockResetBtn" class="lock-link">Réinitialiser le PIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/lock.js" defer></script>
+</body>
+
+</html>

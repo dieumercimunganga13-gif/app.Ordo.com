@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/body.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/box.css">
+    <link rel="stylesheet" href="css/logout.css">
+    <link rel="stylesheet" href="css/lock.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/rdv.css">
+    <link rel="stylesheet" href="css/wigets.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="icon" type="image/jpeg" href="img/Ordo-logo.png">
+    <title>app.Ordo.com</title>
+</head>
+
+<body>
+    <!-- 1. Navigation latérale -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="img/Ordo-logo.png" alt="Logo Ordo">
+        </div>
+        <nav>
+            <a href="#dashboard" class="is-active">Tableau de bord</a>
+            <a href="rdv.html">Rendez-vous</a>
+            <a href="documents.html">Documents</a>
+        </nav>
+    </aside>
+
+    <!-- 2. Contenu principal -->
+    <main class="content">
+        <div class="box-container">
+            <header class="box-header">
+                <h1 class="box-title">Bonjour Dieumerci :)</h1>
+                <div class="header-actions">
+                    <!-- Thème clair / sombre -->
+                    <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Changer le thème">
+                        <span class="sun-icon" id="sunIcon"><img src="img/Sun.png" alt="Mode clair"></span>
+                        <span class="moon-icon" id="moonIcon"><img src="img/Moon.png" alt="Mode sombre"></span>
+                    </button>
+
+                    <!-- Déconnexion -> verrouillage (lock.html) -->
+                    <button type="button" class="logout-btn" id="logoutBtn" aria-label="Déconnexion"
+                        title="Déconnexion">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Grille du tableau de bord -->
+            <section class="dashboard-grid" aria-label="Aperçu">
+                <!-- Widget 1 : Heure -->
+                <article class="card card-top widget-card" aria-label="Heure actuelle">
+                    <div class="widget-header">
+                        <span class="widget-label">Heure</span>
+                        <span id="widgetClockTz" class="widget-badge">Local</span>
+                    </div>
+                    <div class="widget-main">
+                        <span id="widgetClockTime" class="clock-time">--:--:--</span>
+                        <span id="widgetClockDate" class="clock-date"></span>
+                    </div>
+                </article>
+
+                <!-- Widget 2 : Météo -->
+                <article class="card card-top widget-card" aria-label="Météo locale">
+                    <div class="widget-header">
+                        <span id="widgetWeatherCity" class="widget-label">Météo</span>
+                        <button type="button" id="widgetWeatherRefresh" class="widget-refresh-btn">Actualiser</button>
+                    </div>
+                    <div class="widget-main">
+                        <span id="widgetWeatherTemp" class="weather-temp">--°C</span>
+                        <div class="weather-meta">
+                            <span id="widgetWeatherDesc" class="weather-desc">En attente...</span>
+                            <span id="widgetWeatherWind"></span>
+                        </div>
+                    </div>
+
+                </article>
+
+                <!-- Calendrier -->
+                <article class="card card-wide calendar-card" aria-label="Calendrier dynamique">
+                    <div class="calendar-header">
+                        <h2 id="calendarMonthYear" class="calendar-title"></h2>
+                        <div class="calendar-controls">
+                            <button type="button" id="prevMonthBtn" class="cal-btn"
+                                aria-label="Mois précédent">&lsaquo;</button>
+                            <button type="button" id="todayBtn" class="cal-btn cal-btn-today">Aujourd'hui</button>
+                            <button type="button" id="nextMonthBtn" class="cal-btn"
+                                aria-label="Mois suivant">&rsaquo;</button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+                    </div>
+
+                    <div id="calendarGrid" class="calendar-grid"></div>
+
+                    <div id="calendarEventsPanel" class="calendar-events" aria-live="polite">
+                        <h3 id="calendarEventsTitle" class="calendar-events-title">Rendez-vous du jour</h3>
+                        <div id="calendarEventsList" class="calendar-events-list">
+                            <p class="calendar-events-empty">Clique sur un jour pour voir ses rendez-vous.</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <div class="card-footer-note">développé par asimbo cyber - V 0.0.1</div>
+        </div>
+    </main>
+
+    <!-- Overlay de secours si le verrouillage est actif -->
+    <div id="lockScreen" class="lock-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+        <div class="lock-card">
+            <div class="lock-brand">
+                <img src="img/Ordo-logo.png" alt="Logo Ordo">
+            </div>
+            <h2 id="lockTitle" class="lock-title">Session verrouillée</h2>
+            <p id="lockSubtitle" class="lock-subtitle">Entrez votre code PIN pour déverrouiller Ordo.</p>
+
+            <form id="lockForm" class="lock-form" autocomplete="off">
+                <input type="password" id="lockPinInput" class="lock-input" inputmode="numeric" pattern="[0-9]{4,8}"
+                    maxlength="8" placeholder="••••" aria-label="Code PIN" required>
+                <input type="password" id="lockPinConfirm" class="lock-input is-hidden" inputmode="numeric"
+                    pattern="[0-9]{4,8}" maxlength="8" placeholder="Confirmer le PIN"
+                    aria-label="Confirmer le code PIN">
+                <p id="lockError" class="lock-error" aria-live="polite"></p>
+                <button type="submit" id="lockSubmitBtn" class="lock-btn">Déverrouiller</button>
+            </form>
+
+            <div class="lock-actions">
+                <button type="button" id="lockResetBtn" class="lock-link">Réinitialiser le PIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/wigets.js" defer></script>
+    <script src="js/lock.js" defer></script>
+    <script src="js/mobile-nav.js" defer></script>
+</body>
+
+</html>

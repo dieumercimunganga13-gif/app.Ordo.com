@@ -1,0 +1,31 @@
+/* Reset rapide pour éviter les marges par défaut */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-background);
+  color: var(--text-primary);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex; /* Place la sidebar et le contenu côte à côte */
+  min-height: 100vh;
+}
+
+/* Zone principale */
+.content {
+  flex: 1; /* Prend tout l'espace restant à droite */
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+
+.app-footer {
+  margin-top: 28px;
+  padding: 12px 4px 4px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted, #665d75);
+  opacity: 0.85;
+}

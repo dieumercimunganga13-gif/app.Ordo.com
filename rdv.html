@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/body.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/box.css">
+    <link rel="stylesheet" href="css/logout.css">
+    <link rel="stylesheet" href="css/lock.css">
+    <link rel="stylesheet" href="css/rdv.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="icon" type="image/jpeg" href="img/Ordo-logo.png">
+    <title>Rendez-vous - app.Ordo.com</title>
+</head>
+
+<body>
+    <!-- 1. Navigation latérale -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="img/Ordo-logo.png" alt="Logo Ordo">
+        </div>
+        <nav>
+            <a href="index.html">Tableau de bord</a>
+            <a href="rdv.html" class="is-active">Rendez-vous</a>
+            <a href="documents.html">Documents</a>
+        </nav>
+    </aside>
+
+    <!-- 2. Contenu principal -->
+    <main class="content">
+        <div class="box-container">
+            <header class="box-header">
+                <h1 class="box-title">Mes Rendez-vous</h1>
+                <div class="header-actions">
+                    <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Changer le thème">
+                        <span class="sun-icon" id="sunIcon"><img src="img/Sun.png" alt="Mode clair"></span>
+                        <span class="moon-icon" id="moonIcon"><img src="img/Moon.png" alt="Mode sombre"></span>
+                    </button>
+
+                    <button type="button" class="logout-btn" id="logoutBtn" aria-label="Déconnexion"
+                        title="Déconnexion">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Grille RDV : Formulaire à gauche, Liste à droite -->
+            <section class="rdv-layout">
+                <!-- Formulaire d'ajout -->
+                <article class="card rdv-form-card">
+                    <h2 class="section-subtitle">Ajouter un rendez-vous</h2>
+                    <form id="rdvForm" class="rdv-form">
+                        <div class="form-group">
+                            <label for="rdvTitle">Nom du rendez-vous</label>
+                            <input type="text" id="rdvTitle" placeholder="Ex : Dentiste, Entretien..." required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rdvDate">Date</label>
+                                <input type="date" id="rdvDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="rdvTime">Heure</label>
+                                <input type="time" id="rdvTime" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rdvDetails">Détails / Lieu (optionnel)</label>
+                            <textarea id="rdvDetails" rows="3"
+                                placeholder="Ex : Cabinet rue de la gare, apporter la carte vitale..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Enregistrer le RDV</button>
+                    </form>
+                </article>
+
+                <!-- Liste des rendez-vous -->
+                <article class="card rdv-list-card">
+                    <div class="rdv-list-header">
+                        <h2 class="section-subtitle">À venir</h2>
+                        <span id="rdvCount" class="rdv-badge">0</span>
+                    </div>
+                    <div id="rdvList" class="rdv-list">
+                        <!-- Les RDV seront injectés ici en JS -->
+                    </div>
+                </article>
+            </section>
+            <div class="card-footer-note">développé par asimbo cyber - V 0.0.1</div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/rdv.js"></script>
+    <script src="js/lock.js" defer></script>
+    <script src="js/mobile-nav.js" defer></script>
+</body>
+
+</html>

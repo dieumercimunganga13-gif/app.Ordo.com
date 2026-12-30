@@ -1,0 +1,162 @@
+/* Bouton burger (caché sur desktop) */
+.menu-toggle-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background-color: var(--btn-bg, var(--card-bg));
+  color: var(--text-primary);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body:not(.lock-standalone) {
+    display: block;
+  }
+
+  .menu-toggle-btn {
+    display: inline-flex;
+  }
+
+  /* Sidebar transformée en tiroir */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(260px, 82vw);
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.35);
+  }
+
+  body.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(10, 0, 20, 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  body.sidebar-open .sidebar-backdrop {
+    display: block;
+  }
+
+  /* Zone principale */
+  .content {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 14px 28px;
+  }
+
+  .box-header {
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .box-title {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Cartes & grilles */
+  .dashboard-grid,
+  .rdv-layout,
+  .docs-layout,
+  .docs-toolbar,
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    border-radius: 24px;
+    padding: 18px 16px;
+  }
+
+  .card-top,
+  .card-wide {
+    min-height: auto;
+  }
+
+  /* Calendrier mobile */
+  .calendar-weekdays,
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-weekdays span {
+    font-size: 0.72rem;
+  }
+
+  .cal-day {
+    max-height: 44px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+
+  /* Documents mobile */
+  .doc-item,
+  .rdv-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .doc-actions {
+    flex-wrap: wrap;
+  }
+
+  .doc-actions button {
+    flex: 1 1 auto;
+  }
+
+  /* Écran verrouillage PIN mobile */
+  body.lock-standalone {
+    overflow: auto;
+  }
+
+  .lock-top {
+    padding: 28px 16px 76px;
+  }
+
+  .pin-boxes {
+    gap: 12px;
+  }
+
+  .pin-digit {
+    width: 48px;
+    height: 64px;
+    font-size: 1.6rem;
+  }
+
+  .lock-brand {
+    width: 84px;
+    height: 84px;
+  }
+}

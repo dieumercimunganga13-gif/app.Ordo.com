@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/body.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/box.css">
+    <link rel="stylesheet" href="css/logout.css">
+    <link rel="stylesheet" href="css/lock.css">
+    <link rel="stylesheet" href="css/documents.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="icon" type="image/png" href="img/Ordo-logo.png">
+    <title>Documents - app.Ordo.com</title>
+</head>
+
+<body>
+    <!-- 1. Navigation latérale -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="img/Ordo-logo.png" alt="Logo Ordo">
+        </div>
+        <nav>
+            <a href="index.html">Tableau de bord</a>
+            <a href="rdv.html">Rendez-vous</a>
+            <a href="documents.html" class="is-active">Documents</a>
+        </nav>
+    </aside>
+
+    <!-- 2. Contenu principal -->
+    <main class="content">
+        <div class="box-container">
+            <header class="box-header">
+                <h1 class="box-title">Mes Documents</h1>
+                <div class="header-actions">
+                    <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Changer le thème">
+                        <span class="sun-icon" id="sunIcon"><img src="img/Sun.png" alt="Mode clair"></span>
+                        <span class="moon-icon" id="moonIcon"><img src="img/Moon.png" alt="Mode sombre"></span>
+                    </button>
+
+                    <button type="button" class="logout-btn" id="logoutBtn" aria-label="Déconnexion"
+                        title="Déconnexion">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Grille Documents : Ajout à gauche, Coffre-fort à droite -->
+            <section class="docs-layout">
+                <!-- Formulaire d'ajout -->
+                <article class="card docs-form-card">
+                    <h2 class="section-subtitle">Ajouter un document</h2>
+                    <form id="docForm" class="docs-form">
+                        <div class="form-group">
+                            <label for="docTitle">Nom du document</label>
+                            <input type="text" id="docTitle" placeholder="Ex : Carte d'identité, Facture EDF..."
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="docCategory">Catégorie</label>
+                            <select id="docCategory" required>
+                                <option value="Identité">Identité</option>
+                                <option value="Logement">Logement</option>
+                                <option value="Scolarité / Travail">Scolarité / Travail</option>
+                                <option value="Santé">Santé</option>
+                                <option value="Factures">Factures</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="docFile">Fichier (PDF, image, doc...)</label>
+                            <label for="docFile" id="docDropzone" class="doc-dropzone">
+                                <span id="docFileName">Clique ou glisse un fichier ici</span>
+                                <input type="file" id="docFile" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.txt"
+                                    required>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="docNotes">Note (optionnel)</label>
+                            <textarea id="docNotes" rows="2" placeholder="Ex : Valable jusqu'en 2030..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Enregistrer le document</button>
+                        <p id="docStatus" class="doc-status" aria-live="polite"></p>
+                    </form>
+                </article>
+
+                <!-- Liste des documents -->
+                <article class="card docs-list-card">
+                    <div class="docs-list-header">
+                        <h2 class="section-subtitle">Coffre-fort</h2>
+                        <span id="docCount" class="docs-badge">0</span>
+                    </div>
+
+                    <div class="docs-toolbar">
+                        <input type="search" id="docSearch" placeholder="Rechercher un document...">
+                        <select id="docFilter">
+                            <option value="Toutes">Toutes</option>
+                            <option value="Identité">Identité</option>
+                            <option value="Logement">Logement</option>
+                            <option value="Scolarité / Travail">Scolarité / Travail</option>
+                            <option value="Santé">Santé</option>
+                            <option value="Factures">Factures</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div id="docList" class="docs-list">
+                        <!-- Injecté en JS -->
+                    </div>
+                </article>
+            </section>
+            <div class="card-footer-note">développé par asimbo cyber - V 0.0.1</div>
+        </div>
+    </main>
+
+    <!-- Modale d'aperçu -->
+    <div id="docPreviewModal" class="doc-modal is-hidden" role="dialog" aria-modal="true">
+        <div class="doc-modal-content">
+            <div class="doc-modal-header">
+                <h3 id="docPreviewTitle">Aperçu</h3>
+                <button type="button" id="docPreviewClose" class="doc-btn-secondary">Fermer</button>
+            </div>
+            <div id="docPreviewBody" class="doc-modal-body"></div>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/lock.js" defer></script>
+    <script src="js/documents.js" defer></script>
+    <script src="js/mobile-nav.js" defer></script>
+</body>
+
+</html>

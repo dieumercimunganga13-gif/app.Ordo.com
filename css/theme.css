@@ -1,0 +1,46 @@
+/* Mode clair (par défaut) */
+:root {
+  --bg-background: #f4f1f7; /* Blanc légèrement teinté violet */
+  --sidebar-bg: #2a103d; /* Sidebar violette contrastée */
+  --card-bg: #ffffff; /* Cartes blanches bien visibles */
+  --card-border: #e2d8eb;
+  --text-primary: #1a0b2e;
+  --text-muted: #5c4b75;
+  --btn-bg: #e2d8eb;
+  --btn-hover: #d3c2e3;
+}
+
+/* Mode sombre (noir violet) */
+:root[data-theme="dark"] {
+  --bg-background: #120024; /* Noir violet profond */
+  --sidebar-bg: #0a0014; /* Encore plus sombre pour la sidebar */
+  --card-bg: #1e0a33; /* Cartes noir violet légèrement plus claires */
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --btn-bg: rgba(255, 255, 255, 0.1);
+  --btn-hover: rgba(255, 255, 255, 0.2);
+}
+
+/* Bouton de changement de thème */
+.theme-toggle {
+  background-color: var(--btn-bg);
+  border: 1px solid var(--card-border);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background-color 0.25s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--btn-hover);
+}
+
+.theme-toggle img {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
